@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --text: #222;
+      --card: #f1f1f1;
+    }
+    body.dark {
+      --bg: #121212;
+      --text: #f5f5f5;
+      --card: #1e1e1e;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+      transition: 0.3s;
+    }
+
+    .quote {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      font-style: italic;
+    }
+
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #newQuote {
+      background: #6c63ff;
+      color: white;
+    }
+
+    #toggleMode {
+      margin-top: 10px;
+      background: #ff9800;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>💡 Quote Generator</h2>
+    <p class="quote" id="quote">Click below for inspiration!</p>
+    <button id="newQuote">✨ New Quote</button>
+    <button id="toggleMode">🌙 Toggle Mode</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "Believe you can and you're halfway there.",
+      "Dream big and dare to fail.",
+      "Do something today that your future self will thank you for.",
+      "Stay positive, work hard, make it happen.",
+      "Don’t watch the clock; do what it does. Keep going.",
+      "Success is not final, failure is not fatal: It is the courage to continue that counts."
+    ];
+
+    const quoteEl = document.getElementById("quote");
+    const newQuoteBtn = document.getElementById("newQuote");
+    const toggleModeBtn = document.getElementById("toggleMode");
+
+    // 🎯 Load saved mode from local storage
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    newQuoteBtn.addEventListener("click", () => {
+      let randomIndex = Math.floor(Math.random() * quotes.length);
+      quoteEl.textContent = quotes[randomIndex];
+    });
+
+    toggleModeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      // Save user preference
+      if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+      } else {
+        localStorage.setItem("theme", "light");
+      }
+    });
+  </script>
+</body>
+</html>
